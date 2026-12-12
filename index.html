@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1118">
+<title>Rugby Performance</title>
+
+<style>
+:root {
+  --bg: #0b1118;
+  --panel: #141e29;
+  --panel2: #1b2937;
+  --green: #b7f34a;
+  --muted: #91a1b1;
+  --white: #f4f7fa;
+  --border: #2a3948;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--white);
+  font-family: Arial, sans-serif;
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+header {
+  height: 68px;
+  background: #101923;
+  border-bottom: 1px solid var(--border);
+  padding: 0 4%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  font-size: 21px;
+  font-weight: 900;
+}
+
+.logo span {
+  color: var(--green);
+}
+
+.header-right {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.layout {
+  display: flex;
+  min-height: calc(100vh - 68px);
+}
+
+nav {
+  width: 235px;
+  flex-shrink: 0;
+  padding: 20px 13px;
+  background: #101923;
+  border-right: 1px solid var(--border);
+}
+
+nav button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 13px;
+  margin: 4px 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+}
+
+nav button.active,
+nav button:hover {
+  background: var(--panel2);
+  color: var(--green);
+}
+
+main {
+  flex: 1;
+  padding: 30px;
+  max-width: 1450px;
+  margin: auto;
+  width: 100%;
+}
+
+h1 {
+  font-size: 29px;
+  margin: 0 0 8px;
+}
+
+h2 {
+  font-size: 19px;
+  margin-top: 0;
+}
+
+.subtitle {
+  color: var(--muted);
+  margin-bottom: 26px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 19px;
+  margin-bottom: 16px;
+}
+
+.metric {
+  font-size: 29px;
+  font-weight: bold;
+  margin: 13px 0 5px;
+}
+
+.green {
+  color: var(--green);
+}
+
+.small {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.row > * {
+  flex: 1;
+  min-width: 180px;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 7px;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 12px;
+  margin: 7px 0 15px;
+  background: #0d1620;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  color: white;
+}
+
+textarea {
+  min-height: 80px;
+}
+
+.btn {
+  background: var(--green);
+  color: #101820;
+  border: 0;
+  border-radius: 7px;
+  padding: 12px 17px;
+  font-weight: bold;
+}
+
+.btn.secondary {
+  background: var(--panel2);
+  color: white;
+}
+
+.btn.danger {
+  background: #713e43;
+  color: white;
+}
+
+.progress {
+  height: 8px;
+  background: #293846;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress div {
+  height: 100%;
+  background: var(--green);
+}
+
+.exercise {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  border-bottom: 1px solid var(--border);
+  padding: 14px 0;
+}
+
+.tag {
+  background: #273a29;
+  color: var(--green);
+  padding: 5px 8px;
+  border-radius: 5px;
+  font-size: 11px;
+  display: inline-block;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.notice {
+  padding: 13px;
+  background: #263527;
+  border-radius: 8px;
+  color: #c9f49c;
+  margin: 12px 0;
+}
+
+.warning {
+  padding: 13px;
+  background: #382e20;
+  border-radius: 8px;
+  color: #f3d09a;
+  margin: 12px 0;
+}
+
+canvas {
+  width: 100%;
+  height: 220px;
+}
+
+footer {
+  color: var(--muted);
+  font-size: 11px;
+  text-align: center;
+  padding: 25px;
+}
+
+.empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 25px;
+}
+
+@media(max-width:850px) {
+  .layout {
+    display: block;
+  }
+
+  nav {
+    width: 100%;
+    display: flex;
+    overflow-x: auto;
+    padding: 8px;
+  }
+
+  nav button {
+    min-width: max-content;
+    width: auto;
+    margin: 0 4px;
+  }
+
+  main {
+    padding: 17px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media(max-width:480px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .metric {
+    font-size: 23px;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">RUGBY<span>PERFORMANCE</span></div>
+  <div class="header-right" id="headerPlayer">
+    ESPACE JOUEUR
+  </div>
+</header>
+
+<div class="layout">
+
+<nav>
+  <button class="active" data-page="dashboard">Tableau de bord</button>
+  <button data-page="profile">Mon profil</button>
+  <button data-page="program">Mon programme</button>
+  <button data-page="exercises">Exercices</button>
+  <button data-page="session">Enregistrer une séance</button>
+  <button data-page="stats">Statistiques</button>
+  <button data-page="tests">Tests physiques</button>
+  <button data-page="history">Historique</button>
+  <button data-page="data">Mes données</button>
+</nav>
+
+<main>
+
+<section id="dashboard">
+<h1>Bonjour <span class="green" id="welcome">Champion</span> !</h1>
+<p class="subtitle">Ton espace de préparation physique rugby.</p>
+
+<div class="grid">
+  <div class="card">
+    <div class="small">Séances réalisées</div>
+    <div class="metric" id="totalSessions">0</div>
+  </div>
+
+  <div class="card">
+    <div class="small">Poids actuel</div>
+    <div class="metric" id="weightMetric">-- kg</div>
+  </div>
+
+  <div class="card">
+    <div class="small">Volume de musculation</div>
+    <div class="metric" id="volumeMetric">0</div>
+    <div class="small">Tonnes cumulées</div>
+  </div>
+
+  <div class="card">
+    <div class="small">Poste</div>
+    <div class="metric" id="positionMetric">--</div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="card">
+    <h2>Mes objectifs</h2>
+    <p class="small">Objectif hebdomadaire : 4 séances</p>
+    <div class="metric">
+      <span id="weeklyCount">0</span> / 4
+    </div>
+    <div class="progress">
+      <div id="weeklyProgress" style="width:0%"></div>
+    </div>
+    <p class="small" id="objectiveText"></p>
+  </div>
+
+  <div class="card">
+    <h2>Dernière séance</h2>
+    <div id="lastSession" class="small">
+      Aucune séance enregistrée.
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Conseil de préparation</h2>
+  <div id="dailyAdvice"></div>
+</div>
+
+<div class="card">
+  <h2>Mes derniers résultats</h2>
+  <div id="dashboardTests" class="small"></div>
+</div>
+</section>
+
+<section id="profile" class="hidden">
+<h1>Mon profil joueur</h1>
+<p class="subtitle">Personnalise ton entraînement.</p>
+
+<div class="card">
+<form id="profileForm">
+
+<div class="row">
+<div>
+<label>Prénom</label>
+<input id="name" required>
+</div>
+
+<div>
+<label>Âge</label>
+<input id="age" type="number" min="14" max="60" required>
+</div>
+</div>
+
+<div class="row">
+<div>
+<label>Poste</label>
+<select id="position">
+<option>Pilier</option>
+<option>Talonneur</option>
+<option>Deuxième ligne</option>
+<option>Troisième ligne</option>
+<option>Demi de mêlée</option>
+<option>Demi d'ouverture</option>
+<option>Centre</option>
+<option>Ailier</option>
+<option>Arrière</option>
+</select>
+</div>
+
+<div>
+<label>Niveau</label>
+<select id="level">
+<option>Débutant</option>
+<option>Amateur</option>
+<option>Régional</option>
+<option>National</option>
+<option>Professionnel</option>
+</select>
+</div>
+</div>
+
+<div class="row">
+<div>
+<label>Taille (cm)</label>
+<input id="height" type="number" min="100" max="230">
+</div>
+
+<div>
+<label>Poids (kg)</label>
+<input id="weight" type="number" min="30" max="200" step=".1">
+</div>
+</div>
+
+<div class="row">
+<div>
+<label>Club</label>
+<input id="club">
+</div>
+
+<div>
+<label>Objectif principal</label>
+<select id="goal">
+<option>Développer ma force</option>
+<option>Gagner en explosivité</option>
+<option>Améliorer ma vitesse</option>
+<option>Développer mon endurance</option>
+<option>Développer ma puissance</option>
+<option>Préparation générale</option>
+</select>
+</div>
+</div>
+
+<button class="btn">Enregistrer mon profil</button>
+
+</form>
+</div>
+</section>
+
+<section id="program" class="hidden">
+
+<h1>Mon programme personnalisé</h1>
+<p class="subtitle">Des axes de travail adaptés à ton poste.</p>
+
+<div class="card">
+
+<h2 id="programTitle">Programme joueur</h2>
+
+<p id="programDescription" class="small"></p>
+
+<div id="programContent"></div>
+
+</div>
+
+<div class="warning">
+Les programmes sont indicatifs. Adapte les charges, volumes et intensités à ton niveau, ta récupération et ton calendrier de matchs.
+</div>
+
+</section>
+
+<section id="exercises" class="hidden">
+
+<h1>Bibliothèque d'exercices</h1>
+
+<p class="subtitle">
+Des exercices orientés vers les qualités physiques du rugby.
+</p>
+
+<div class="row">
+
+<div>
+<label>Qualité physique</label>
+
+<select id="filterQuality">
+<option value="Tous">Toutes les qualités</option>
+<option>Force</option>
+<option>Puissance</option>
+<option>Vitesse</option>
+<option>Explosivité</option>
+<option>Endurance</option>
+<option>Mobilité</option>
+</select>
+</div>
+
+<div>
+<label>Famille de postes</label>
+
+<select id="filterPosition">
+<option value="Tous">Tous les postes</option>
+<option>Avants</option>
+<option>Trois-quarts</option>
+</select>
+</div>
+
+</div>
+
+<div class="card" id="exerciseList"></div>
+
+</section>
+
+<section id="session" class="hidden">
+
+<h1>Enregistrer une séance</h1>
+
+<p class="subtitle">
+Enregistre chaque entraînement.
+</p>
+
+<div class="card">
+
+<form id="sessionForm">
+
+<label>Date</label>
+<input type="date" id="sessionDate" required>
+
+<label>Type d'entraînement</label>
+
+<select id="sessionType">
+<option>Musculation</option>
+<option>Vitesse</option>
+<option>Explosivité</option>
+<option>Endurance</option>
+<option>Rugby / Terrain</option>
+<option>Mobilité / Récupération</option>
+</select>
+
+<label>Exercice réalisé</label>
+<select id="sessionExercise"></select>
+
+<div class="row">
+
+<div>
+<label>Séries</label>
+<input type="number" id="sets" min="1" max="30" value="4" required>
+</div>
+
+<div>
+<label>Répétitions</label>
+<input type="number" id="reps" min="1" max="100" value="8" required>
+</div>
+
+</div>
+
+<div class="row">
+
+<div>
+<label>Charge (kg)</label>
+<input type="number" id="load" min="0" max="500" step=".5" value="0">
+</div>
+
+<div>
+<label>Durée (minutes)</label>
+<input type="number" id="duration" min="1" max="600" value="60" required>
+</div>
+
+</div>
+
+<label>Ressenti (1 à 10)</label>
+<input type="number" id="effort" min="1" max="10" value="7">
+
+<label>Commentaire</label>
+<textarea id="comment"></textarea>
+
+<button class="btn">Enregistrer ma séance</button>
+
+</form>
+</div>
+</section>
+
+<section id="stats" class="hidden">
+
+<h1>Mes statistiques</h1>
+
+<p class="subtitle">
+Visualise ton évolution.
+</p>
+
+<div class="grid">
+
+<div class="card">
+<div class="small">Séances</div>
+<div class="metric" id="statSessions">0</div>
+</div>
+
+<div class="card">
+<div class="small">Temps d'entraînement</div>
+<div class="metric" id="statTime">0 h</div>
+</div>
+
+<div class="card">
+<div class="small">Charge cumulée</div>
+<div class="metric" id="statLoad">0 kg</div>
+</div>
+
+<div class="card">
+<div class="small">Meilleure charge</div>
+<div class="metric" id="statRecord">0 kg</div>
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>Progression du volume d'entraînement</h2>
+
+<canvas id="chart" width="800" height="250"></canvas>
+
+</div>
+
+<div class="card">
+
+<h2>Évolution du poids corporel</h2>
+
+<div class="row">
+
+<div>
+<label>Ajouter une mesure (kg)</label>
+<input id="newWeight" type="number" step=".1" min="30" max="200">
+</div>
+
+<div style="align-self:end">
+<button class="btn" id="addWeightBtn">Ajouter</button>
+</div>
+
+</div>
+
+<div id="weightHistory" class="small"></div>
+
+</div>
+
+</section>
+
+<section id="tests" class="hidden">
+
+<h1>Mes tests physiques</h1>
+
+<p class="subtitle">
+Conserve une trace de tes évaluations.
+</p>
+
+<div class="card">
+
+<form id="testForm">
+
+<label>Type de test</label>
+
+<select id="testType">
+<option>Sprint 10 m (secondes)</option>
+<option>Sprint 20 m (secondes)</option>
+<option>Sprint 40 m (secondes)</option>
+<option>Détente verticale (cm)</option>
+<option>Saut horizontal (cm)</option>
+<option>Développé couché (kg)</option>
+<option>Squat (kg)</option>
+<option>Test cardio (distance en mètres)</option>
+</select>
+
+<label>Résultat</label>
+<input type="number" id="testValue" step=".01" required>
+
+<label>Date</label>
+<input type="date" id="testDate" required>
+
+<button class="btn">Enregistrer mon test</button>
+
+</form>
+
+</div>
+
+<div class="card">
+
+<h2>Mes résultats</h2>
+
+<div id="testHistory"></div>
+
+</div>
+
+</section>
+
+<section id="history" class="hidden">
+
+<h1>Historique des entraînements</h1>
+
+<p class="subtitle">
+Retrouve toutes tes séances.
+</p>
+
+<div class="card" id="historyList"></div>
+
+</section>
+
+<section id="data" class="hidden">
+
+<h1>Mes données personnelles</h1>
+
+<div class="card">
+
+<h2>Exporter mes données</h2>
+
+<p class="small">
+Télécharge une sauvegarde de ton profil et de tes statistiques.
+</p>
+
+<button class="btn" id="exportBtn">
+Télécharger mes données
+</button>
+
+</div>
+
+<div class="card">
+
+<h2>Importer mes données</h2>
+
+<input type="file" id="importFile" accept=".json,application/json">
+
+<button class="btn secondary" id="importBtn">
+Importer la sauvegarde
+</button>
+
+</div>
+
+<div class="card">
+
+<h2>Effacer mes données</h2>
+
+<button class="btn danger" id="resetBtn">
+Réinitialiser mon espace
+</button>
+
+</div>
+
+<div class="warning">
+Les données sont conservées dans le navigateur utilisé. Elles ne sont pas synchronisées entre appareils.
+</div>
+
+</section>
+
+<footer>
+RUGBY PERFORMANCE · PRÉPARATION PHYSIQUE RUGBY · VERSION 1.0
+</footer>
+
+</main>
+</div>
+
+<script>
+"use strict";
+
+const KEY = "rugbyPerformanceV3";
+
+const emptyData = {
+  profile: {},
+  sessions: [],
+  weights: [],
+  tests: []
+};
+
+let data = loadData();
+
+function loadData() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY) || "null");
+
+    return saved ? {
+      profile: saved.profile || {},
+      sessions: Array.isArray(saved.sessions) ? saved.sessions : [],
+      weights: Array.isArray(saved.weights) ? saved.weights : [],
+      tests: Array.isArray(saved.tests) ? saved.tests : []
+    } : structuredClone(emptyData);
+
+  } catch (error) {
+    return structuredClone(emptyData);
+  }
+}
+
+function save() {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(data));
+    updateDashboard();
+  } catch (error) {
+    alert("Stockage indisponible. Exporte tes données.");
+  }
+}
+
+const $ = id => document.getElementById(id);
+const today = () => new Date().toISOString().slice(0, 10);
+
+/* BIBLIOTHÈQUE D'EXERCICES */
+
+const exercises = [
+  {name:"Squat",quality:"Force",group:"Avants",sets:4,reps:6,desc:"Développement de la force des jambes."},
+  {name:"Soulevé de terre",quality:"Force",group:"Avants",sets:3,reps:5,desc:"Renforcement de la chaîne postérieure."},
+  {name:"Développé couché",quality:"Force",group:"Avants",sets:3,reps:6,desc:"Renforcement du haut du corps."},
+  {name:"Tractions",quality:"Force",group:"Tous",sets:3,reps:8,desc:"Renforcement du dos et des bras."},
+  {name:"Fentes marchées",quality:"Force",group:"Tous",sets:3,reps:10,desc:"Stabilité et force unilatérale."},
+  {name:"Sauts verticaux",quality:"Explosivité",group:"Tous",sets:3,reps:5,desc:"Développement de la détente."},
+  {name:"Sauts horizontaux",quality:"Explosivité",group:"Trois-quarts",sets:3,reps:4,desc:"Puissance de projection."},
+  {name:"Lancers de medecine-ball",quality:"Puissance",group:"Tous",sets:3,reps:6,desc:"Puissance du haut du corps."},
+  {name:"Sprint 10 mètres",quality:"Vitesse",group:"Trois-quarts",sets:5,reps:1,desc:"Travail de l'accélération."},
+  {name:"Sprint 20 mètres",quality:"Vitesse",group:"Trois-quarts",sets:4,reps:1,desc:"Travail de vitesse."},
+  {name:"Changements de direction",quality:"Vitesse",group:"Trois-quarts",sets:3,reps:3,desc:"Agilité et contrôle des appuis."},
+  {name:"Course intermittente",quality:"Endurance",group:"Tous",sets:4,reps:1,desc:"Capacité à répéter les efforts."},
+  {name:"Mobilité des hanches",quality:"Mobilité",group:"Tous",sets:3,reps:10,desc:"Entretien de la mobilité articulaire."},
+  {name:"Gainage frontal",quality:"Force",group:"Tous",sets:3,reps:30,desc:"Stabilité du tronc (secondes)."},
+  {name:"Hip thrust",quality:"Force",group:"Tous",sets:3,reps:8,desc:"Renforcement des extenseurs de hanche."}
+];
+
+/* CONSEILS PAR POSTE */
+
+const advice = {
+  "Pilier":"Force générale, stabilité du tronc et mobilité.",
+  "Talonneur":"Force, coordination, explosivité et mobilité.",
+  "Deuxième ligne":"Puissance des jambes, détente et force du haut du corps.",
+  "Troisième ligne":"Vitesse, endurance, puissance et répétition des efforts.",
+  "Demi de mêlée":"Accélération, coordination et changements de direction.",
+  "Demi d'ouverture":"Vitesse, agilité, coordination et puissance.",
+  "Centre":"Accélération, vitesse maximale et puissance.",
+  "Ailier":"Accélération, vitesse maximale et explosivité.",
+  "Arrière":"Vitesse, agilité, puissance et répétition des efforts."
+};
+
+/* PROGRAMMES PAR POSTE */
+
+const plans = {
+  "Pilier":["Force générale","Stabilité du tronc","Puissance des jambes","Mobilité"],
+  "Talonneur":["Force générale","Explosivité","Puissance du haut du corps","Mobilité"],
+  "Deuxième ligne":["Force des jambes","Détente verticale","Puissance","Endurance"],
+  "Troisième ligne":["Force","Vitesse","Course intermittente","Explosivité"],
+  "Demi de mêlée":["Accélération","Agilité","Coordination","Puissance"],
+  "Demi d'ouverture":["Vitesse","Agilité","Coordination","Renforcement général"],
+  "Centre":["Accélération","Vitesse maximale","Puissance","Force"],
+  "Ailier":["Accélération","Vitesse maximale","Explosivité","Détente"],
+  "Arrière":["Vitesse","Agilité","Puissance","Endurance"]
+};
+
+/* NAVIGATION */
+
+function navigate(page) {
+  document.querySelectorAll("main section").forEach(section => {
+    section.classList.add("hidden");
+  });
+
+  $(page).classList.remove("hidden");
+
+  document.querySelectorAll("nav button").forEach(button => {
+    button.classList.toggle("active",button.dataset.page===page);
+  });
+
+  if(page==="stats") renderStats();
+  if(page==="history") renderHistory();
+  if(page==="tests") renderTests();
+  if(page==="exercises") renderExercises();
+  if(page==="program") renderProgram();
+}
+
+document.querySelectorAll("nav button").forEach(button => {
+  button.addEventListener("click",()=>{
+    navigate(button.dataset.page);
+  });
+});
+
+/* PROFIL JOUEUR */
+
+function populateProfile() {
+  const profile=data.profile;
+
+  ["name","age","position","level","height","weight","club","goal"].forEach(key=>{
+    if(profile[key]!==undefined) $(key).value=profile[key];
+  });
+}
+
+$("profileForm").addEventListener("submit",event=>{
+  event.preventDefault();
+
+  ["name","age","position","level","height","weight","club","goal"].forEach(key=>{
+    data.profile[key]=$(key).value;
+  });
+
+  if(data.profile.weight&&!data.weights.length){
+    data.weights.push({
+      date:today(),
+      value:Number(data.profile.weight)
+    });
+  }
+
+  save();
+  renderProgram();
+
+  alert("Profil enregistré !");
+});
+
+/* TABLEAU DE BORD */
+
+function updateDashboard() {
+  const profile=data.profile;
+
+  $("welcome").textContent=profile.name||"Champion";
+
+  $("headerPlayer").textContent=
+    profile.name?profile.name.toUpperCase():"ESPACE JOUEUR";
+
+  $("positionMetric").textContent=profile.position||"--";
+
+  $("weightMetric").textContent=
+    (data.weights.at(-1)?.value??profile.weight??"--")+" kg";
+
+  $("totalSessions").textContent=data.sessions.length;
+
+  const volume=data.sessions.reduce((total,s)=>
+    total+s.load*s.sets*s.reps,0
+  );
+
+  $("volumeMetric").textContent=(volume/1000).toFixed(1);
+
+  const now=new Date();
+
+  const week=data.sessions.filter(s=>{
+    const date=new Date(s.date+"T12:00:00");
+    return date<=now&&(now-date)/86400000<=7;
+  });
+
+  $("weeklyCount").textContent=week.length;
+
+  $("weeklyProgress").style.width=
+    Math.min(100,week.length/4*100)+"%";
+
+  $("objectiveText").textContent=
+    week.length>=4?"Objectif atteint !":
+    (4-week.length)+" séance(s) restante(s).";
+
+  const last=data.sessions.at(-1);
+
+  $("lastSession").textContent=last?
+    last.date+" · "+last.exercise:
+    "Aucune séance enregistrée.";
+
+  $("dailyAdvice").textContent=
+    advice[profile.position]||
+    "Complète ton profil pour recevoir un conseil adapté.";
+
+  $("dashboardTests").textContent=data.tests.length?
+    data.tests.slice(-3).reverse().map(test=>
+      test.type+" : "+test.value+" · "+test.date
+    ).join(" | "):
+    "Aucun test enregistré.";
+}
+
+/* PROGRAMME PERSONNALISÉ */
+
+function renderProgram() {
+  const profile=data.profile;
+
+  $("programTitle").textContent=
+    profile.position?"Programme : "+profile.position:"Programme joueur";
+
+  $("programDescription").textContent=
+    "Objectif : "+(profile.goal||"Préparation générale")+
+    " · Niveau : "+(profile.level||"À définir");
+
+  const list=plans[profile.position]||
+    ["Force générale","Vitesse","Explosivité","Mobilité"];
+
+  $("programContent").innerHTML=list.map((exercise,index)=>`
+    <div class="exercise">
+      <div>
+        <strong>Jour ${index+1} · ${exercise}</strong>
+        <p class="small">
+          Axe de travail indicatif, à adapter à la récupération et au calendrier des matchs.
+        </p>
+      </div>
+      <span class="tag">${index===3?"Complément":"Priorité"}</span>
+    </div>
+  `).join("");
+}
+
+/* BIBLIOTHÈQUE D'EXERCICES */
+
+function populateExercises() {
+  $("sessionExercise").innerHTML=exercises.map(exercise=>`
+    <option value="${exercise.name}">${exercise.name}</option>
+  `).join("");
+}
+
+function renderExercises() {
+  const quality=$("filterQuality").value;
+  const position=$("filterPosition").value;
+
+  const results=exercises.filter(exercise=>
+    (quality==="Tous"||exercise.quality===quality)&&
+    (position==="Tous"||exercise.group==="Tous"||exercise.group===position)
+  );
+
+  $("exerciseList").innerHTML=results.map(exercise=>`
+    <div class="exercise">
+      <div>
+        <strong>${exercise.name}</strong>
+        <p class="small">${exercise.desc}</p>
+        <span class="tag">${exercise.quality}</span>
+        <span class="small">
+          ${exercise.sets} séries · ${exercise.reps} répétitions
+        </span>
+      </div>
+      <button class="btn secondary" data-exercise="${exercise.name}">
+        Sélectionner
+      </button>
+    </div>
+  `).join("")||'<div class="empty">Aucun exercice trouvé.</div>';
+}
+
+$("filterQuality").addEventListener("change",renderExercises);
+$("filterPosition").addEventListener("change",renderExercises);
+
+$("exerciseList").addEventListener("click",event=>{
+  const button=event.target.closest("[data-exercise]");
+  if(!button)return;
+
+  $("sessionExercise").value=button.dataset.exercise;
+  navigate("session");
+});
+
+/* ENREGISTREMENT DES SÉANCES */
+
+$("sessionDate").value=today();
+$("testDate").value=today();
+
+$("sessionForm").addEventListener("submit",event=>{
+  event.preventDefault();
+
+  const session={
+    id:Date.now(),
+    date:$("sessionDate").value,
+    type:$("sessionType").value,
+    exercise:$("sessionExercise").value,
+    sets:Number($("sets").value),
+    reps:Number($("reps").value),
+    load:Number($("load").value),
+    duration:Number($("duration").value),
+    effort:Number($("effort").value),
+    comment:$("comment").value
+  };
+
+  data.sessions.push(session);
+
+  save();
+
+  event.target.reset();
+
+  $("sessionDate").value=today();
+  $("sets").value=4;
+  $("reps").value=8;
+  $("duration").value=60;
+  $("effort").value=7;
+
+  alert("Séance enregistrée !");
+});
+
+/* STATISTIQUES */
+
+function renderStats() {
+  const sessions=data.sessions;
+
+  $("statSessions").textContent=sessions.length;
+
+  $("statTime").textContent=(
+    sessions.reduce((total,s)=>total+s.duration,0)/60
+  ).toFixed(1)+" h";
+
+  $("statLoad").textContent=sessions.reduce(
+    (total,s)=>total+s.load*s.sets*s.reps,0
+  ).toLocaleString("fr-FR")+" kg";
+
+  $("statRecord").textContent=
+    Math.max(0,...sessions.map(s=>s.load))+" kg";
+
+  $("weightHistory").innerHTML=data.weights.map(w=>
+    escapeHTML(w.date)+" : "+w.value+" kg"
+  ).join("<br>")||"Aucune mesure.";
+
+  drawChart();
+}
+
+/* GRAPHIQUE DE PROGRESSION */
+
+function drawChart() {
+  const canvas=$("chart");
+  const context=canvas.getContext("2d");
+
+  const width=canvas.width;
+  const height=canvas.height;
+
+  context.clearRect(0,0,width,height);
+
+  const groups={};
+
+  data.sessions.forEach(session=>{
+    const month=session.date.slice(0,7);
+    groups[month]=(groups[month]||0)+session.duration;
+  });
+
+  const labels=Object.keys(groups).sort().slice(-8);
+
+  context.strokeStyle="#334454";
+  context.fillStyle="#91a1b1";
+  context.font="13px Arial";
+
+  for(let i=0;i<5;i++){
+    const y=20+i*48;
+
+    context.beginPath();
+    context.moveTo(45,y);
+    context.lineTo(width-15,y);
+    context.stroke();
+  }
+
+  if(!labels.length){
+    context.fillText(
+      "Enregistre des séances pour voir ta progression.",
+      50,120
+    );
+    return;
+  }
+
+  const max=Math.max(60,...labels.map(label=>groups[label]));
+
+  labels.forEach((label,index)=>{
+    const x=65+index*((width-100)/Math.max(1,labels.length));
+    const bar=groups[label]/max*165;
+
+    context.fillStyle="#b7f34a";
+    context.fillRect(x,height-35-bar,32,bar);
+
+    context.fillStyle="#91a1b1";
+    context.fillText(label.slice(5),x,height-12);
+  });
+}
+
+/* SUIVI DU POIDS */
+
+$("addWeightBtn").addEventListener("click",()=>{
+  const value=Number($("newWeight").value);
+
+  if(!value||value<30||value>200){
+    return alert("Entre un poids valide.");
+  }
+
+  data.weights.push({
+    date:today(),
+    value:value
+  });
+
+  $("newWeight").value="";
+
+  save();
+  renderStats();
+});
+
+/* SÉCURISATION DU TEXTE AFFICHÉ */
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g,character=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[character]);
+}
+
+/* TESTS PHYSIQUES */
+
+$("testForm").addEventListener("submit",event=>{
+  event.preventDefault();
+
+  data.tests.push({
+    type:$("testType").value,
+    value:Number($("testValue").value),
+    date:$("testDate").value
+  });
+
+  save();
+  renderTests();
+
+  event.target.reset();
+  $("testDate").value=today();
+
+  alert("Test enregistré !");
+});
+
+function renderTests() {
+  $("testHistory").innerHTML=data.tests.slice().reverse().map(test=>`
+    <div class="exercise">
+      <div>
+        <strong>${escapeHTML(test.type)}</strong>
+        <p class="small">${escapeHTML(test.date)}</p>
+      </div>
+      <strong class="green">${test.value}</strong>
+    </div>
+  `).join("")||'<div class="empty">Aucun test enregistré.</div>';
+}
+
+/* HISTORIQUE DES SÉANCES */
+
+function renderHistory() {
+  $("historyList").innerHTML=data.sessions.slice().reverse().map(session=>`
+    <div class="exercise">
+      <div>
+        <strong>${escapeHTML(session.exercise)}</strong>
+        <p class="small">
+          ${escapeHTML(session.date)} · ${escapeHTML(session.type)}
+        </p>
+        <p class="small">
+          ${session.sets} séries × ${session.reps} répétitions ·
+          ${session.load} kg · ${session.duration} min
+        </p>
+        <p class="small">${escapeHTML(session.comment||"")}</p>
+      </div>
+
+      <button class="btn danger" data-delete="${session.id}">
+        Supprimer
+      </button>
+    </div>
+  `).join("")||'<div class="empty">Aucune séance enregistrée.</div>';
+}
+
+$("historyList").addEventListener("click",event=>{
+  const button=event.target.closest("[data-delete]");
+  if(!button)return;
+
+  if(!confirm("Supprimer cette séance ?"))return;
+
+  data.sessions=data.sessions.filter(
+    session=>String(session.id)!==button.dataset.delete
+  );
+
+  save();
+  renderHistory();
+});
+
+/* EXPORT DES DONNÉES */
+
+$("exportBtn").addEventListener("click",()=>{
+  const blob=new Blob(
+    [JSON.stringify(data,null,2)],
+    {type:"application/json"}
+  );
+
+  const url=URL.createObjectURL(blob);
+  const link=document.createElement("a");
+
+  link.href=url;
+  link.download="rugby-performance-sauvegarde.json";
+  link.click();
+
+  URL.revokeObjectURL(url);
+});
+
+/* IMPORT DES DONNÉES */
+
+$("importBtn").addEventListener("click",()=>{
+  const file=$("importFile").files[0];
+
+  if(!file){
+    return alert("Sélectionne un fichier JSON.");
+  }
+
+  const reader=new FileReader();
+
+  reader.onload=()=>{
+    try{
+      const imported=JSON.parse(reader.result);
+
+      if(
+        !imported.profile||
+        !Array.isArray(imported.sessions)||
+        !Array.isArray(imported.tests)||
+        !Array.isArray(imported.weights)
+      ){
+        throw new Error("Fichier invalide");
+      }
+
+      if(!confirm("Remplacer toutes les données actuelles ?")){
+        return;
+      }
+
+      data=imported;
+
+      save();
+      populateProfile();
+      renderProgram();
+      renderHistory();
+      renderTests();
+
+      alert("Sauvegarde importée !");
+
+    }catch(error){
+      alert("Fichier de sauvegarde invalide.");
+    }
+  };
+
+  reader.readAsText(file);
+});
+
+/* RÉINITIALISATION */
+
+$("resetBtn").addEventListener("click",()=>{
+  if(!confirm("Supprimer toutes les données locales ?")){
+    return;
+  }
+
+  data=structuredClone(emptyData);
+
+  localStorage.removeItem(KEY);
+
+  populateProfile();
+  save();
+  renderProgram();
+  renderHistory();
+  renderTests();
+
+  alert("Espace réinitialisé.");
+});
+
+/* INITIALISATION */
+
+function init(){
+  populateProfile();
+  populateExercises();
+  updateDashboard();
+  renderExercises();
+  renderProgram();
+  renderHistory();
+  renderTests();
+}
+
+init();
+
+</script>
+
+</body>
+</html>
